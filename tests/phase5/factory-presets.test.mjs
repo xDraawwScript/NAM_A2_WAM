@@ -12,9 +12,9 @@ import {makeRackState, FakeRack} from './fixtures.mjs';
 
 const json = async (path) => JSON.parse(await readFile(new URL(`../../${path}`, import.meta.url), 'utf8'));
 
-test('the factory catalogue has 11 valid, uniquely named, read-only presets', () => {
-  // 7 sons de la mission 6 + 4 sons de morceaux (Killing in the Name, son solo, My Own Summer, Monster).
-  assert.equal(FACTORY_PRESETS.length, 11);
+test('the factory catalogue has 12 valid, uniquely named, read-only presets', () => {
+  // 7 sons de la mission 6 + 5 sons de morceaux (Killing in the Name, son solo, My Own Summer, Monster, No More Tears).
+  assert.equal(FACTORY_PRESETS.length, 12);
   const names = FACTORY_PRESETS.map((preset) => preset.name);
   assert.equal(new Set(names).size, names.length, 'unique names');
   for (const preset of FACTORY_PRESETS) {
@@ -142,4 +142,14 @@ test('buttons shown for each tab: a factory preset only offers Load (no "Copy to
   assert.deepEqual(presetActions({source: 'browser', signedIn: true}), ['load', 'rename', 'copy', 'export', 'delete']);
   assert.deepEqual(presetActions({source: 'browser', signedIn: false}), ['load', 'rename', 'export', 'delete'], 'no copy without an account');
   assert.deepEqual(presetActions({source: 'account', signedIn: true}), ['load', 'rename', 'visibility', 'export', 'delete']);
+});
+
+test('No More Tears keeps its noise gate above the level raised by the overdrive in front of it', () => {
+  // La TS9 remonte les petits signaux d'environ 20 dB (mesuré) : un gate à -55 ne couperait plus rien.
+  const chain = FACTORY_PRESETS.find((preset) => preset.id === 'factory:no-more-tears').rack.a.entries;
+  const kinds = chain.filter((entry) => !entry.bypass).map((entry) => entry.pluginUri?.split('/')[1] || entry.kind);
+  assert.deepEqual(kinds.filter((kind) => kind !== 'cabinet'), ['TS9_OverdriveFaustGenerated', 'nam', 'WAMChorusMB']);
+  const values = chain.find((entry) => entry.kind === 'nam').state.parameterValues;
+  assert.equal(values.noiseEnabled.value, 1);
+  assert.ok(values.noise.value >= -40);
 });

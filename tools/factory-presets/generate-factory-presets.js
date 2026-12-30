@@ -128,6 +128,20 @@ export const RECIPES = [
       {uri: './TS9_OverdriveFaustGenerated/index.js', where: 'before-amp', values: {'/TS9_OverdriveFaustGenerated/TubeScreamer/drive': 0, '/TS9_OverdriveFaustGenerated/TubeScreamer/level': 0, '/TS9_OverdriveFaustGenerated/TubeScreamer/tone': 500}},
     ],
   },
+  {
+    // Zakk Wylde (1991) : Les Paul à micros EMG, Boss SD-1 → JCM800 2203 (Bass 10, Middle 5, Treble 9,
+    // préampli à fond), Boss CH-1 toujours allumé. La TS9 du catalogue remplace la SD-1 (même famille).
+    // Gate à -35 : il est APRÈS la TS9, qui remonte les petits signaux d'environ 20 dB (mesuré) ; à -55
+    // il ne coupait plus rien. Chorus : 10 ms, lent et peu mélangé, « juste un soupçon ».
+    id: 'no-more-tears', name: 'No More Tears', tags: ['ozzy osbourne', 'riff', 'marshall', 'drop c#'],
+    description: 'Inspired by Zakk Wylde on Ozzy Osbourne\'s "No More Tears": a cranked Marshall JCM800 pushed by an overdrive, bass and treble up, a light chorus always on. Drop C# tuning (C# G# C# F# A# D#), bridge humbucker.',
+    model: 'factory:tone3000/2dor/Marshall JCM800 2203 Modified (EL34) community pack--t44209/captures/[AMP] JCM800-2203-MODIFIED-HI The Sound - SM57--m567079.nam',
+    nam: {bass: 6.5, middle: 5, treble: 6.5, noiseEnabled: 1, noise: -35, outputGain: 0.6},
+    pedals: [
+      {uri: './TS9_OverdriveFaustGenerated/index.js', where: 'before-amp', values: {'/TS9_OverdriveFaustGenerated/TubeScreamer/drive': 0.3, '/TS9_OverdriveFaustGenerated/TubeScreamer/level': -8, '/TS9_OverdriveFaustGenerated/TubeScreamer/tone': 500}},
+      {uri: './WAMChorusMB/index.js', where: 'end', values: {'/Chorus/chorus/level': 0.3, '/Chorus/chorus/freq': 0.8, '/Chorus/chorus/depth': 0.05, '/Chorus/chorus/delay': 0.02}},
+    ],
+  },
 ];
 
 const hostDebug = () => {

@@ -1537,6 +1537,31 @@ assets, ménage après 24 h, noms des tests) ; liens des deux README valides (sc
 reste sélectionnée entrée live active, et avec des sorties factices : liste remplie après l'autorisation,
 sortie mémorisée reprise, réparation automatique toujours active après une vraie interruption.
 
+### Preset « No More Tears » (`feature/preset-no-more-tears`, 2026-12-31)
+
+**Demande** : un son pour jouer *No More Tears* (Ozzy Osbourne, 1991, guitare Zakk Wylde). 12e preset d'usine.
+
+**Matériel documenté** ([Guitar World](https://www.guitarworld.com/features/the-secrets-behind-zakk-wyldes-guitar-tone-on-ozzy-osbournes-no-more-tears),
+[Guitar Player](https://www.guitarplayer.com/player/zakk-wylde-on-ozzys-no-more-tears)) : Les Paul à micros
+EMG (chevalet, volume et tonalité à 10), Boss SD-1, Marshall JCM800 2203 (Bass 10, Middle 5, Treble 9,
+préampli à 10), baffles à Celestion G12T-75, chorus Boss CH-1 toujours allumé. Accordage
+do# sol# do# fa# la# ré#, confirmé par une [tablature](https://www.skyminds.net/guitar-tabs/ozzy-osbourne/no-more-tears.tab).
+
+**Recette** : TS9 (à la place de la SD-1, absente du catalogue) → JCM800 « The Sound » SM57 → chorus léger.
+Le baffle de la capture est un Mesa V30, pas un Marshall G12T-75 : le son n'est donc qu'approché.
+
+| Mesure | No More Tears | High Gain 5150 (référence) |
+|---|---|---|
+| Volume | −15,5 dB | −15,5 dB |
+| Gain (fort / faible) | 8,2 / 11 | 8,9 / 10,2 |
+
+**Noise gate à −35 dB** : il est après la TS9, qui remonte les petits signaux d'environ 20 dB. À −55, il ne
+coupait rien (sortie à −29 dB pour une entrée à −70). À −35, la sortie tombe à −60 dB pour une entrée à −68.
+**À revoir** : *Monster* a le même défaut (gate à −55 après une TS9, mesuré sans effet).
+
+**Tests** : catalogue à 12 presets, chaîne et seuil du gate vérifiés. Les 11 anciens presets ressortent
+identiques du générateur. Hôte **294/294**, serveur **43/43**. Preset chargé dans la page sans erreur.
+
 ---
 
 ## 5. Mémo pratique

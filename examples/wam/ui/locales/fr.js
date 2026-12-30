@@ -509,6 +509,7 @@ export default {
       'killing-in-the-name-solo': 'Le solo de « Killing in the Name » : le même JCM800 avec deux pitch shifters à +12 demi-tons après l\'ampli, comme la Whammy de Morello réglée deux octaves plus haut dans la boucle d\'effets. Jouez note par note.',
       'my-own-summer': 'Inspiré de Stephen Carpenter sur « My Own Summer (Shove It) » : un mur de guitare épais et saturé dans un baffle Marshall 4x12, des graves profonds sans creuser les médiums. Accordage drop C#, en palm mute et en attaquant fort.',
       'monster': 'Inspiré de Skillet sur « Monster » : un high gain moderne et serré, une Tube Screamer qui pousse une tête high gain dans un baffle Mesa 4x12, noise gate activé. Accordage drop C, palm mutes serrés.',
+      'no-more-tears': 'Inspiré de Zakk Wylde sur « No More Tears » d\'Ozzy Osbourne : un Marshall JCM800 à fond poussé par une overdrive, graves et aigus en avant, un léger chorus toujours allumé. Accordage drop C# (do# sol# do# fa# la# ré#), micro chevalet.',
     },
     confirm: {
       overwrite: {title: 'Mettre à jour « {name} » ?', message: 'La version enregistrée sera remplacée par le son actuel.', action: 'Mettre à jour'},

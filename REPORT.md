@@ -19,7 +19,7 @@ Aucun fichier de `src/` (plugins NAM, Cabinet, WASM) ni de `examples/wam/wamPlug
 
 | Fonctionnalité | Détail |
 |---|---|
-| **Presets d'usine** | 11 sons prêts à jouer (Clean Deluxe, Ambient Clean, Crunch JCM800, Lead Soldano, High Gain 5150, Fuzz Muff, Bass SVT, et 4 sons de morceaux : Killing in the Name, son solo, My Own Summer, Monster), en lecture seule, volumes égalisés |
+| **Presets d'usine** | 12 sons prêts à jouer (Clean Deluxe, Ambient Clean, Crunch JCM800, Lead Soldano, High Gain 5150, Fuzz Muff, Bass SVT, et 5 sons de morceaux : Killing in the Name, son solo, My Own Summer, Monster, No More Tears), en lecture seule, volumes égalisés |
 | **Presets dans le navigateur** (mode invité) | Enregistrer le son actuel (nom + tags), charger, renommer, mettre à jour, supprimer ; stockage IndexedDB |
 | **Indicateur « modifié »** | Le nom du preset courant s'affiche dans l'en-tête, suivi de `•` dès que le son change |
 | **Export / import** | Fichier `.json` autonome (modèles/IR externes inclus, hash vérifiés à l'import) |
@@ -195,7 +195,7 @@ Chaque mission a été faite sur sa propre branche (`feature/...`), testée, rel
 |---|---|---|
 | Hôte — tests d'origine du projet | `npm test` (racine) | **146 / 146** ✅ (toujours verts) |
 | Hôte — tests ajoutés (`tests/phase5/`, 10 fichiers) : presets, comptes | `npm test` (racine) | **78 / 78** ✅ |
-| Hôte — tests ajoutés (`tests/phase6/`, 8 fichiers) : interface, traduction, accessibilité | `npm test` (racine) | **63 / 63** ✅ — total **293 / 293** (dont 6 ajoutés dans `tests/phase3/` pour le choix de la sortie audio) |
+| Hôte — tests ajoutés (`tests/phase6/`, 8 fichiers) : interface, traduction, accessibilité | `npm test` (racine) | **63 / 63** ✅ — total **294 / 294** (dont 6 dans `tests/phase3/` pour le choix de la sortie audio et 1 pour le preset No More Tears) |
 | Backend (`server/test/`, MongoDB en mémoire) | `cd server && npm test` | **43 / 43** ✅ |
 
 La refonte (mission 8) n'a **modifié aucun test existant** : les tests du professeur et ceux des
@@ -292,7 +292,7 @@ cd server && npm install && npm start            # http://localhost:3000/api/hea
 npm run dist                                     # (ou build.bat sous Windows)
 
 # 3. Tests
-npm test                                         # hôte : 293 tests
+npm test                                         # hôte : 294 tests
 cd server && npm test                            # backend : 43 tests
 ```
 
