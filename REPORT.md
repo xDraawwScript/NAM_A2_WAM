@@ -195,7 +195,7 @@ Chaque mission a été faite sur sa propre branche (`feature/...`), testée, rel
 |---|---|---|
 | Hôte — tests d'origine du projet | `npm test` (racine) | **146 / 146** ✅ (toujours verts) |
 | Hôte — tests ajoutés (`tests/phase5/`, 10 fichiers) : presets, comptes | `npm test` (racine) | **78 / 78** ✅ |
-| Hôte — tests ajoutés (`tests/phase6/`, 8 fichiers) : interface, traduction, accessibilité | `npm test` (racine) | **63 / 63** ✅ — total **287 / 287** |
+| Hôte — tests ajoutés (`tests/phase6/`, 8 fichiers) : interface, traduction, accessibilité | `npm test` (racine) | **63 / 63** ✅ — total **293 / 293** (dont 6 ajoutés dans `tests/phase3/` pour le choix de la sortie audio) |
 | Backend (`server/test/`, MongoDB en mémoire) | `cd server && npm test` | **43 / 43** ✅ |
 
 La refonte (mission 8) n'a **modifié aucun test existant** : les tests du professeur et ceux des
@@ -292,7 +292,7 @@ cd server && npm install && npm start            # http://localhost:3000/api/hea
 npm run dist                                     # (ou build.bat sous Windows)
 
 # 3. Tests
-npm test                                         # hôte : 287 tests
+npm test                                         # hôte : 293 tests
 cd server && npm test                            # backend : 43 tests
 ```
 

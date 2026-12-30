@@ -153,6 +153,7 @@ async function refreshDevices(requestPermission = false) {
 
 async function refreshOutputs(options = {}) {
   const outputs = await outputDeviceManager.refresh(options);
+  await outputDeviceManager.restorePreferred(outputs);
   const selector = $('#outputDevice');
   selector.replaceChildren(new Option(t('rack.systemDefault'), ''));
   outputs.forEach((device, index) => selector.add(deviceOption(device, index, 'input.outputDevice')));
@@ -161,6 +162,13 @@ async function refreshOutputs(options = {}) {
     setOutputSupport(() => t('input.hiddenOutputs'));
   }
   return outputs;
+}
+
+/** Le navigateur cache les sorties audio jusqu'à l'accord du micro : il faut donc relire la liste après. */
+async function refreshOutputsAfterPermission() {
+  if (!outputDeviceManager.supported) return;
+  try { await refreshOutputs(); }
+  catch (error) { console.warn('Output devices could not be refreshed.', error); }
 }
 
 function refreshInputChannels(channelCount=1,deviceLabel='') {
@@ -184,6 +192,7 @@ async function detectSelectedInputChannels() {
   setChannelStatus(()=>t('input.channels.detectingStatus'));
   try {
     const input = await sourceManager.activateLive(probingDevice, 0, {monitor:false});
+    if (input) await refreshOutputsAfterPermission();
     if (input && selectedDeviceId === probingDevice && !liveInputEnabled && $('#audioSource').value === 'live') {
       refreshInputChannels(input.channelCount,input.label);
       $('#inputChannel').disabled = false;
@@ -251,6 +260,7 @@ async function activateSelectedLiveInput() {
   syncLiveInputButton();
   syncSourceTrim();
   guide?.complete('live');
+  await refreshOutputsAfterPermission();
   message(() => t('live.active', {device: activeInput?.label || $('#inputDevice').selectedOptions[0]?.textContent || selectedDeviceId, channel: Number(activeInput?.channelIndex || 0) + 1, count: activeInput?.channelCount || 1}));
   return true;
 }
@@ -358,12 +368,8 @@ async function initialize() {
   await discoverFiles();
   await refreshDevices(false);
   if (outputDeviceManager.supported) {
-    const outputs = await refreshOutputs({includeAuthorized:false});
-    if (audioPreferences.outputDeviceId && outputs.some(device => device.deviceId === audioPreferences.outputDeviceId)) {
-      try { await outputDeviceManager.select(audioPreferences.outputDeviceId); }
-      catch { await outputDeviceManager.select(''); }
-      await refreshOutputs();
-    }
+    outputDeviceManager.setPreferred(audioPreferences.outputDeviceId);
+    await refreshOutputs({includeAuthorized:false});
     setOutputSupport(() => t('input.outputSupported'));
   } else {
     $('#outputDevice').disabled = true;
@@ -400,6 +406,7 @@ async function initialize() {
   $('#recoverAudio').onclick = recoverAudio;
   context.addEventListener('statechange', () => {
     if (context.state === 'running') { wasRunning = true; return; }
+    if (outputDeviceManager.switching) return; // Changer de sortie suspend le son un instant : ce n'est pas une panne.
     if (wasRunning && (liveInputEnabled || !$('#player').paused || backingPlayer?.engine.playing)) {
       message(() => t('status.engineState', {state: context.state}), true);
       recoverAudio();
@@ -481,8 +488,13 @@ async function initialize() {
     catch(error){await disableLiveInput();message(() => t('status.selectChannelFailed',{detail:detail(error)}),true);}
   };
   $('#outputDevice').onchange = async () => {
+    outputDeviceManager.setPreferred(''); // Le choix fait à la main passe avant celui mémorisé.
     try { await outputDeviceManager.select($('#outputDevice').value); saveAudioDevicePreferences({outputDeviceId:outputDeviceManager.selectedDeviceId}); }
-    catch (error) { message(() => t('status.selectOutputFailed', {detail: detail(error)}), true); await refreshOutputs(); }
+    catch (error) {
+      if (wasRunning && context.state !== 'running') await recoverAudio();
+      message(() => t('status.selectOutputFailed', {detail: detail(error)}), true);
+      await refreshOutputs();
+    }
   };
   $('#authorizeOutput').onclick = async () => {
     try { await context.resume(); await outputDeviceManager.authorize(); await refreshOutputs(); saveAudioDevicePreferences({outputDeviceId:outputDeviceManager.selectedDeviceId}); }

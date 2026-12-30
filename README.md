@@ -92,7 +92,7 @@ backend, the host still works in guest mode: factory presets, browser presets an
 **3. Tests:**
 
 ```sh
-npm test                # host: 287 tests (146 original + 141 added by this fork)
+npm test                # host: 293 tests (146 original + 147 added by this fork)
 cd server && npm test   # backend: 43 tests, in-memory MongoDB, never touches Atlas
 ```
 
