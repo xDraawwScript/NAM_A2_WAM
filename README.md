@@ -35,7 +35,7 @@ through its WAM `getState()` / `setState()` methods.
 
 | Feature | Details |
 |---|---|
-| **Factory presets** | 11 read-only, level-matched sounds: Clean Deluxe, Ambient Clean, Crunch JCM800, Lead Soldano, High Gain 5150, Fuzz Muff, Bass SVT, plus 4 song presets (Killing in the Name, its solo, My Own Summer, Monster). Generated with the real plugins by [`tools/factory-presets/`](tools/factory-presets/README.md). |
+| **Factory presets** | 12 read-only, level-matched sounds: Clean Deluxe, Ambient Clean, Crunch JCM800, Lead Soldano, High Gain 5150, Fuzz Muff, Bass SVT, plus 5 song presets (Killing in the Name, its solo, My Own Summer, Monster, No More Tears). Generated with the real plugins by [`tools/factory-presets/`](tools/factory-presets/README.md). |
 | **Browser presets** (guest mode) | Save the current sound (name + tags), load, rename, update, delete; stored in IndexedDB. A `•` next to the preset name shows unsaved changes. |
 | **Export / import** | Self-contained `.json` file (external models/IRs included, hashes checked on import). |
 | **Accounts** | Sign up (unique public username, private email, password), sign in, profile, username change, sign out; the session survives a page reload. |
@@ -92,7 +92,7 @@ backend, the host still works in guest mode: factory presets, browser presets an
 **3. Tests:**
 
 ```sh
-npm test                # host: 293 tests (146 original + 147 added by this fork)
+npm test                # host: 294 tests (146 original + 148 added by this fork)
 cd server && npm test   # backend: 43 tests, in-memory MongoDB, never touches Atlas
 ```
 
