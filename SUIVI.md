@@ -1517,6 +1517,26 @@ Le détail complet reste dans `API_CONTRACT.md` (français). Le README racine re
 assets, ménage après 24 h, noms des tests) ; liens des deux README valides (script node) ; serveur
 43/43.
 
+### Correctif : choix de la sortie audio (`feature/fix-liste-sorties`, 2026-12-30)
+
+**Symptôme** (vu en jouant avec une Studio 24c) : le son sort de l'ordinateur et pas de la carte son.
+
+**Deux bugs dans l'hôte** :
+1. *Liste vide.* Le navigateur cache les sorties audio tant que le micro n'est pas autorisé. La liste
+   était lue au chargement, avant l'autorisation, et jamais relue : il ne restait que « Par défaut ».
+   Elle est maintenant relue dès que le micro est ouvert, et la sortie mémorisée est reprise à ce moment.
+2. *Choix annulé.* `setSinkId()` suspend le son quelques millisecondes. L'hôte prenait cette pause pour
+   une panne et « réparait » en remettant la sortie par défaut, moins de 30 ms après le choix.
+   `OutputDeviceManager.switching` signale désormais un changement en cours, et la réparation l'ignore.
+   Si le son ne repart pas sous 2 s, l'erreur est affichée et la réparation se fait vraiment.
+
+**Fichiers** : `examples/wam/OutputDeviceManager.js`, `examples/wam/main.js`,
+`tests/phase3/output-device.test.mjs` (6 tests ajoutés).
+
+**Vérifié** : hôte **293/293**, serveur **43/43** ; dans Edge, son coupé et micro simulé : la Studio 24c
+reste sélectionnée entrée live active, et avec des sorties factices : liste remplie après l'autorisation,
+sortie mémorisée reprise, réparation automatique toujours active après une vraie interruption.
+
 ---
 
 ## 5. Mémo pratique
